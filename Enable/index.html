@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <input type="text" id="username" placeholder="Enter name">
+    <br>
+    <button id="submit">Submit</button>
+    <button id="dissubmit">Disable</button>
+    <button id="ensubmit">Enable</button> -->
+
+    <!-- <p id="para" placeholder="Anter text">jjbJNV JNNVAJN Slsfeoprqe</p>
+    <br>
+    <button id="show">show</button>
+    <br>
+    <button id="hide">hide</button> -->
+
+    <input type="password" id="pass" >
+    <button id="show" color="yellow" >show</button>
+
+    <script>
+        // const submit = document.getElementById('submit')
+        // const dissubmit = document.getElementById('dissubmit')
+        // const ensubmit = document.getElementById('ensubmit')
+
+        // dissubmit.addEventListener("click", ()=>{
+        //     submit.disabled = true
+        // })
+        // ensubmit.addEventListener("click", ()=>{
+        //     submit.disabled = false
+        // })
+
+
+        // const para = document.getElementById("para")
+        // const show = document.getElementById("show")
+        // const hide = document.getElementById("hide")
+
+        // show.addEventListener("click" , ()=>{
+        //     para.style.display = "block"
+        // })
+        // show.addEventListener("click" , ()=>{
+        //     para.style.display = "null"
+        // })
+
+
+        const pass = document.getElementById("pass")
+        const show = document.getElementById("show")
+
+        show.addEventListener("click" , ()=>{
+            if(pass.type === "password"){
+                pass.type = "text"
+                show.innerText = "Hide"
+            }
+            else{
+                pass.type = "password"
+                show.innerText = "show"
+            }
+        })
+    </script>
+</body>
+</html>

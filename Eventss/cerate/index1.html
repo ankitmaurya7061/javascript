@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+
+<body>
+    <ul id="List" >
+        <li>HTML</li>
+        <li>CSS</li>
+    </ul>
+
+    <script>
+        const list = document.getElementById("List");
+
+        const l1 = document.createElement("li");
+        const l2 = document.createElement("li");
+
+        l1.innerText = "JS";
+        list.appendChild(l1);
+
+        l2.innerText = "R program";
+        list.appendChild(l2);
+
+        const l3 = document.createElement("li");
+        l3.innerText = "MERN";
+
+        list.append(l3);
+    </script>
+</body>
+</html>

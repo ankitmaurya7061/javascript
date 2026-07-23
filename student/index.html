@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard</title>
+  </head>
+  <body>
+    <h2>Student Registration</h2>
+    <input type="text" id="name" placeholder="Enter Name" />
+    <input type="email" id="email" placeholder="Enter Email" />
+
+    <button id="registerBtn">Register</button>
+    <p id="loading"></p>
+
+    <script>
+      let btn = document.getElementById("registerBtn");
+      let loading = document.getElementById("loading");
+
+      btn.addEventListener("click", () => {
+        let regex = /^[a-zA-Z0-9]+@gmail\.com$/;
+
+        if (!regex.test(email.value)) {
+          alert(" Enter valid email address!");
+          return;
+        }
+        loading.innerText = "loading.....";
+
+        btn.disabled = true;
+
+        setTimeout(() => {
+          loading.innerText = "";
+
+          alert("Registration Successful");
+          btn.style.color = "red";
+          btn.disabled = false;
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>

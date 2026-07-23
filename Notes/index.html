@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes App</title>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Notes App</h2>
+
+      <form id="notes">
+        <input type="text" id="notesInput" placeholder="Enter a note..." />
+        <button type="submit">Add</button>
+      </form>
+
+      <button id="clearBtn">Clear All</button>
+
+      <h3>Total Notes : <span id="count">0</span></h3>
+
+      <ul id="noteList"></ul>
+    </div>
+
+    <script>
+      const form = document.getElementById("notes");
+      const input = document.getElementById("notesInput");
+      const list = document.getElementById("noteList");
+      const count = document.getElementById("count");
+      const clearBtn = document.getElementById("clearBtn");
+
+      let totalNotes = 0;
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        if (input.value.trim() === "") {
+          alert("Please enter a note");
+          return;
+        }
+
+        const li = document.createElement("li");
+
+        const span = document.createElement("span");
+        span.innerText = input.value;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.innerText = "Delete";
+        deleteBtn.className = "deleteBtn";
+
+        deleteBtn.addEventListener("click", () => {
+          li.remove();
+
+          totalNotes--;
+
+          count.innerText = totalNotes;
+        });
+
+        li.append(span);
+        li.append(deleteBtn);
+
+        list.append(li);
+
+        totalNotes++;
+
+        count.innerText = totalNotes;
+
+        input.value = "";
+      });
+
+      clearBtn.addEventListener("click", () => {
+        list.innerHTML = "";
+
+        totalNotes = 0;
+
+        count.innerText = totalNotes;
+      });
+    </script>
+  </body>
+</html>
